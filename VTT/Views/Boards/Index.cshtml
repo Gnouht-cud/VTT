@@ -1,0 +1,89 @@
+@model List<Board>
+@{
+    ViewData["Title"] = "Không gian làm việc";
+    var defaultBg = "linear-gradient(135deg, #fd79a8 0%, #fab1a0 100%)";
+    var starredIds = (ViewBag.StarredIds as List<int>) ?? new List<int>();
+    var ws = ViewBag.Workspace as Workspace;
+}
+
+<div class="dashboard-container">
+    @if (TempData["Success"] != null)
+    {
+        <div class="flash flash-success">✓ @TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="flash flash-error">⚠ @TempData["Error"]</div>
+    }
+
+    <!-- Hero Banner -->
+    <div class="dashboard-hero">
+        <div class="hero-content">
+            <h1>Chào mừng trở lại, @(User.Identity?.Name ?? "bạn") 👋</h1>
+            <p>Hệ thống quản lý công việc nhóm phân tán - Theo dõi tiến độ và cộng tác trực tuyến cùng đội ngũ.</p>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">@Model.Count</div>
+                <div class="stat-label">Bảng công việc</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">@(ViewBag.MemberCount ?? 1)</div>
+                <div class="stat-label">Thành viên nhóm</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Bảng được gắn sao -->
+    <div class="dashboard-section" id="starred-boards-section" style="display: none;">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span style="color: #f1c40f;">★</span>
+                <span>Bảng được gắn sao</span>
+            </h2>
+        </div>
+        <div class="board-grid" id="starred-boards-grid">
+            <!-- Render động bằng JS từ danh sách bảng đã gắn sao -->
+        </div>
+    </div>
+
+    <!-- Section: Tất cả bảng trong không gian làm việc -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span>@(ws?.Name ?? "Không gian làm việc") (@Model.Count)</span>
+            </h2>
+        </div>
+
+        <div class="board-grid" id="all-boards-grid">
+            @foreach (var b in Model)
+            {
+                var bg = string.IsNullOrWhiteSpace(b.Background) ? defaultBg : b.Background;
+                <a class="board-card" style="background:@bg;" asp-action="Details" asp-route-id="@b.Id" data-board-id="@b.Id">
+                    <div class="board-card-title">@b.Title</div>
+                    <div class="board-card-footer">
+                        <span class="badge" style="background: rgba(255,255,255,0.25); color: #fff;">Bảng việc</span>
+                        <button type="button" class="board-star-btn @(starredIds.Contains(b.Id) ? "starred" : "")" data-board-id="@b.Id" data-starred="@(starredIds.Contains(b.Id) ? "true" : "false")" title="Gắn sao">@(starredIds.Contains(b.Id) ? "★" : "☆")</button>
+                    </div>
+                </a>
+            }
+
+            <!-- Nút tạo bảng mới trong lưới -->
+            <div class="board-card-new" data-open-create-board role="button" tabindex="0">
+                <div class="board-card-new-icon">+</div>
+                <span>Tạo bảng mới</span>
+            </div>
+        </div>
+
+        <!-- Trạng thái tìm kiếm không có kết quả -->
+        <div id="dashboard-search-empty" class="empty-state" style="display: none; padding: 32px 0;">
+            <div class="empty-state-icon">🔍</div>
+            <div class="empty-state-title">Không tìm thấy bảng phù hợp</div>
+            <div class="empty-state-text">Vui lòng kiểm tra lại từ khóa tìm kiếm của bạn hoặc tạo bảng mới.</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<!-- Modal: Tạo không gian làm việc riêng -->
+<div class="modal-overlay" id="create-workspace-modal" role="dialog" aria-modal="true">
+    <div class="modal-window" style="width: 480px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Tạo không gian làm việc mới</h3>
+            <button type="button" class="modal-close-btn" data-modal-close aria-label="Đóng">✕</button>
+        </div>
+        <form asp-controller="Workspace" asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="new-ws-name">Tên không gian <span style="color:var(--danger)">*</span></label>
+                    <input type="text" class="form-control" id="new-ws-name" name="name" maxlength="100" placeholder="VD: Nhóm đồ án, Công việc cá nhân..." required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="new-ws-desc">Mô tả</label>
+                    <textarea class="form-control" id="new-ws-desc" name="description" rows="2" maxlength="500" placeholder="Mục tiêu của nhóm (không bắt buộc)"></textarea>
+                    <small style="color: var(--text-subtle); font-size: 12px; margin-top: 6px; display: block;">
+                        🔒 Chỉ bạn nhìn thấy không gian này. Người khác chỉ vào được khi bạn mời họ ở mục “Thành viên nhóm”.
+                    </small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-modal-close>Hủy</button>
+                <button type="submit" class="btn btn-primary">Tạo không gian</button>
+            </div>
+        </form>
+    </div>
+</div>

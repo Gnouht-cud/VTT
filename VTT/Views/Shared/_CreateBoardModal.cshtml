@@ -1,0 +1,49 @@
+<!-- Modal: Tạo bảng mới -->
+<div class="modal-overlay" id="create-board-modal" role="dialog" aria-modal="true">
+    <div class="modal-window">
+        <div class="modal-header">
+            <h3 class="modal-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                <span>Tạo bảng làm việc mới</span>
+            </h3>
+            <button type="button" class="modal-close-btn" data-modal-close aria-label="Đóng">✕</button>
+        </div>
+
+        <form id="create-board-form">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="new-board-title">Tiêu đề bảng <span style="color:var(--danger)">*</span></label>
+                    <input type="text" class="form-control" id="new-board-title" placeholder="VD: Sprint 1, Kế hoạch ra mắt sản phẩm..." maxlength="100" required autofocus />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Chọn phông nền màu sắc (Hồng pastel & Hiện đại)</label>
+                    <input type="hidden" id="new-board-bg-val" value="linear-gradient(135deg, #fd79a8 0%, #fab1a0 100%)" />
+                    <div class="palette-picker">
+                        <div class="palette-swatch active" style="background: linear-gradient(135deg, #fd79a8 0%, #fab1a0 100%);" data-bg="linear-gradient(135deg, #fd79a8 0%, #fab1a0 100%)" title="Pastel Sunrise">✓</div>
+                        <div class="palette-swatch" style="background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);" data-bg="linear-gradient(135deg, #fd79a8 0%, #e84393 100%)" title="Pastel Rose"></div>
+                        <div class="palette-swatch" style="background: linear-gradient(135deg, #a29bfe 0%, #fd79a8 100%);" data-bg="linear-gradient(135deg, #a29bfe 0%, #fd79a8 100%)" title="Lavender Pink"></div>
+                        <div class="palette-swatch" style="background: linear-gradient(135deg, #55efc4 0%, #81ecec 100%);" data-bg="linear-gradient(135deg, #55efc4 0%, #81ecec 100%)" title="Pastel Mint"></div>
+                        <div class="palette-swatch" style="background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);" data-bg="linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%)" title="Pastel Ocean"></div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Quyền xem</label>
+                    <div style="font-size: 13px; color: var(--text-muted); background: var(--bg-subtle); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+                        🔒 <b>@((await Ws.CurrentAsync())?.Name ?? "Không gian làm việc")</b> - Chỉ những thành viên được mời vào không gian này mới xem và sửa được bảng.
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-modal-close>Hủy</button>
+                <button type="submit" class="btn btn-primary">Tạo bảng</button>
+            </div>
+        </form>
+    </div>
+</div>
